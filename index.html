@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Compare the SO-101 shoulder holder mesh, motor alignment and wrist roll calibration before and after the proposed changes."
+    />
+    <link rel="icon" type="image/svg+xml" href="icon.svg" />
+    <title>SO-101 model comparisons</title>
+    <link rel="stylesheet" href="viewer.css" />
+    <script src="viewer.js" type="module"></script>
+  </head>
+  <body>
+    <header>
+      <div class="repo">TheRobotStudio / SO-ARM100</div>
+      <h1>SO-101 model comparisons</h1>
+    </header>
+    <div id="status" role="status">Loading comparison…</div>
+    <noscript>Enable JavaScript to rotate the models and switch comparisons.</noscript>
+    <main id="so101-compare" hidden>
+      <div class="switchrow">
+        <div class="viz-controls" role="group" aria-label="Proposed SO-101 changes">
+          <button class="btn" type="button" data-view="mesh" aria-pressed="false">
+            Mesh repair
+          </button>
+          <button class="btn" type="button" data-view="fit" aria-pressed="false">J2 fit</button>
+          <button class="btn" type="button" data-view="calibration" aria-pressed="false">
+            Calibration
+          </button>
+        </div>
+        <a id="pull" href="https://github.com/TheRobotStudio/SO-ARM100/pulls"></a>
+      </div>
+      <p id="summary" aria-live="polite"></p>
+      <div id="sr101-cad">
+        <div class="hint text-small text-muted">
+          Drag either model to rotate both views together.
+        </div>
+        <div class="pair" aria-live="polite">
+          <div class="plate">
+            <div class="platehead">
+              <h2>Before</h2>
+              <span class="bigval tabular-nums">13.19 mm³ overlap</span>
+            </div>
+            <div class="scene">
+              <canvas
+                class="v3"
+                role="img"
+                aria-label="Original J2 motor and holder, with the overlap shown in red"
+              ></canvas>
+              <div class="cutHead text-small">
+                <span class="cutname">Rear pad section</span
+                ><span class="dimension tabular-nums">Z = −30 mm</span>
+              </div>
+              <canvas
+                class="slice"
+                role="img"
+                aria-label="Cross section showing a 0.40 millimetre overlap at the pad and a 0.10 millimetre overlap at the seat"
+              ></canvas>
+            </div>
+          </div>
+          <div class="plate">
+            <div class="platehead">
+              <h2 id="sr101-after">After +0.10 mm</h2>
+              <span class="bigval tabular-nums">8.11 mm³ overlap</span>
+            </div>
+            <div class="scene">
+              <canvas
+                class="v3"
+                role="img"
+                aria-label="J2 motor and repositioned holder, with the remaining overlap shown in red"
+              ></canvas>
+              <div class="cutHead text-small">
+                <span class="cutname">Rear pad section</span
+                ><span class="dimension tabular-nums">Z = −30 mm</span>
+              </div>
+              <canvas
+                class="slice"
+                role="img"
+                aria-label="Cross section showing a flush seat and the remaining 0.40 millimetre overlap at the pad"
+              ></canvas>
+            </div>
+          </div>
+        </div>
+        <div class="bar">
+          <div class="key text-small">
+            <span><i class="dot h"></i>Holder</span>
+            <span id="sr101-motor"><i class="dot"></i>STS3215</span>
+            <span><i class="dot r"></i><span id="sr101-red">Overlap</span></span>
+          </div>
+          <div class="viz-controls" role="group" aria-label="Linked camera controls">
+            <button type="button" id="sr101-iso" class="btn" aria-pressed="false">
+              Overlap only
+            </button>
+            <button type="button" class="btn" data-spin="-1" aria-label="Rotate both views left">
+              <svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.9"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="M3 12a9 9 0 1 1 2.6 6.4M3 5v7h7" />
+              </svg>
+            </button>
+            <button type="button" class="btn" data-spin="1" aria-label="Rotate both views right">
+              <svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.9"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="M21 12a9 9 0 1 0-2.6 6.4M21 5v7h-7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="bottom text-small">
+          <span id="sr101-meta" class="text-muted">SO-101 · MJCF · 141aea7</span
+          ><span id="sr101-gain" class="lift">38.5% less overlap</span>
+        </div>
+      </div>
+      <div id="sr101-docs" hidden>
+        <h2>Simulation/SO101/README.md</h2>
+        <div class="patchlabel text-small text-muted">Before · New calibration</div>
+        <div class="wording">
+          <div class="diffline" style="--ink: var(--red)">
+            <b aria-hidden="true">−</b
+            ><span
+              >Each joint's virtual zero is set to the <strong>middle</strong> of its joint
+              range.</span
+            >
+          </div>
+        </div>
+        <div class="patchlabel text-small text-muted">After · Selected changes</div>
+        <div class="wording">
+          <div class="diffline" style="--ink: var(--green)">
+            <b aria-hidden="true">+</b
+            ><span
+              >A joint's zero pose defines the angle from which the model measures rotation. The
+              limits can be asymmetric around zero.</span
+            >
+          </div>
+          <div class="diffline" style="--ink: var(--green)">
+            <b aria-hidden="true">+</b
+            ><span
+              >On a physical arm, the midpoint of the travel recorded during calibration can differ
+              from the model's zero, particularly for <code>elbow_flex</code>.</span
+            >
+          </div>
+        </div>
+        <div class="bar">
+          <h2>Wrist roll</h2>
+          <span class="text-muted text-small">Unchanged model limits · radians</span>
+        </div>
+        <canvas
+          id="sr101-chart"
+          role="img"
+          aria-label="The SO-101 wrist roll limits are minus 2.74385 and plus 2.84121 radians. Their midpoint is plus 0.04868 radians, separate from the model zero."
+        ></canvas>
+      </div>
+      <span id="sr101-colors" hidden></span>
+      <p class="text-small text-muted" id="fit-note">
+        These measurements come from the simulation meshes. Physical fit has not been verified.
+      </p>
+    </main>
+    <footer>
+      <a
+        href="https://github.com/TheRobotStudio/SO-ARM100/tree/141aea7bcac2744d92998e30268c413202a56f96/Simulation/SO101"
+        >Source model · 141aea7</a
+      >
+      <a href="https://github.com/Kaweees/SO-ARM100/tree/gh-pages">Viewer source</a>
+      <a href="https://github.com/Kaweees/SO-ARM100/blob/gh-pages/LICENSE">Apache 2.0</a>
+    </footer>
+  </body>
+</html>
