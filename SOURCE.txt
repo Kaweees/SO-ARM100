@@ -1,3 +1,3 @@
 SO-101 CAD comparison derived from the simulation meshes, transforms and documentation at https://github.com/TheRobotStudio/SO-ARM100/tree/141aea7bcac2744d92998e30268c413202a56f96/Simulation/SO101
 
-The comparison uses transformed mesh coordinates, a two-face mesh repair and a 0.10 mm change in holder position. The included model is for visual inspection. See LICENSE for the upstream license.
+The comparison uses transformed mesh coordinates and a two-face mesh repair. The included model is for visual inspection. See LICENSE for the upstream license.

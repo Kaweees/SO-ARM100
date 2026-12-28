@@ -1,7 +1,6 @@
 #so101-compare {
   container-type: inline-size;
   --paper: color-mix(in srgb, var(--foreground) 3%, var(--background));
-  --motor: color-mix(in srgb, var(--foreground) 73%, var(--background));
   --holder: var(--viz-series-1);
   --cut: var(--red);
 }
@@ -82,11 +81,8 @@
   width: 11px;
   height: 11px;
   display: inline-block;
-  background: var(--motor);
-  border-radius: 3px;
-}
-#so101-compare .dot.h {
   background: var(--holder);
+  border-radius: 3px;
 }
 #so101-compare .dot.r {
   background: var(--cut);
@@ -198,7 +194,6 @@
     --viz-series-2: #ffa550;
   }
   #so101-compare {
-    --motor: #818d9d;
     --paper: #161c24;
   }
 }
@@ -300,9 +295,6 @@ a:focus-visible {
 .scene,
 #sr101-chart {
   border: 1px solid var(--border);
-}
-#fit-note {
-  margin-top: 10px;
 }
 a {
   color: var(--link);
